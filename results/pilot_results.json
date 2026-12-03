@@ -64,10 +64,10 @@
    "month": "2026-10",
    "P": 1616960.0,
    "F": 1650000.0,
-   "Y": 1700000.0,
-   "Y_minus_P": 83040.0,
+   "Y": 1708670.0,
+   "Y_minus_P": 91710.0,
    "extrap_F_minus_P": 33040.0,
-   "scope_Y_minus_F": 50000.0,
+   "scope_Y_minus_F": 58670.0,
    "its_1_25_direct": true
   }
  ],
@@ -186,83 +186,83 @@
   },
   {
    "month": "2026-10",
-   "Y": 1700000.0,
+   "Y": 1708670.0,
    "preds": {
     "days_scaled": 1616960.0,
     "persistence": 1125000.0,
     "gap_adjusted": 1510260.0
    },
    "errs": {
-    "days_scaled": 83040.0,
-    "persistence": 575000.0,
-    "gap_adjusted": 189740.0
+    "days_scaled": 91710.0,
+    "persistence": 583670.0,
+    "gap_adjusted": 198410.0
    }
   }
  ],
  "scorecard_summary": {
   "days_scaled": {
    "n": 8,
-   "mae_kt": 139.23125,
-   "bias_kt": -48.86125
+   "mae_kt": 140.315,
+   "bias_kt": -47.7775
   },
   "persistence": {
    "n": 5,
-   "mae_kt": 226.0,
-   "bias_kt": 120.0
+   "mae_kt": 227.734,
+   "bias_kt": 121.734
   },
   "gap_adjusted": {
    "n": 4,
-   "mae_kt": 163.72,
-   "bias_kt": 116.645
+   "mae_kt": 165.8875,
+   "bias_kt": 118.8125
   }
  },
  "fingerprint": [
   {
    "candidate": "PO+PKO+biodiesel",
    "n": 6,
-   "mean_gap_kt": -40.4375,
-   "sd_gap_kt": 85.30729020839895,
-   "min_gap_kt": -128.801,
+   "mean_gap_kt": -41.8825,
+   "sd_gap_kt": 87.15679279723412,
+   "min_gap_kt": -137.471,
    "max_gap_kt": 103.494
   },
   {
    "candidate": "PO+biodiesel",
    "n": 6,
-   "mean_gap_kt": 44.395833333333336,
-   "sd_gap_kt": 86.42767255322029,
-   "min_gap_kt": -55.406,
+   "mean_gap_kt": 42.950833333333335,
+   "sd_gap_kt": 88.4781526195403,
+   "min_gap_kt": -64.076,
    "max_gap_kt": 185.755
   },
   {
    "candidate": "PO+PKO",
    "n": 6,
-   "mean_gap_kt": -24.94366666666667,
-   "sd_gap_kt": 90.5035716282328,
-   "min_gap_kt": -123.395,
+   "mean_gap_kt": -26.38866666666667,
+   "sd_gap_kt": 92.43837867177608,
+   "min_gap_kt": -132.065,
    "max_gap_kt": 132.239
   },
   {
    "candidate": "PO",
    "n": 6,
-   "mean_gap_kt": 59.88966666666666,
-   "sd_gap_kt": 93.24388881136751,
-   "min_gap_kt": -50.0,
+   "mean_gap_kt": 58.44466666666666,
+   "sd_gap_kt": 95.33125570696458,
+   "min_gap_kt": -58.67,
    "max_gap_kt": 214.5
   },
   {
    "candidate": "PO+PKO+oleo+biodiesel",
    "n": 6,
-   "mean_gap_kt": -297.44416666666666,
-   "sd_gap_kt": 102.89253267641276,
-   "min_gap_kt": -451.509,
+   "mean_gap_kt": -298.8891666666667,
+   "sd_gap_kt": 105.51634125843573,
+   "min_gap_kt": -460.179,
    "max_gap_kt": -161.704
   },
   {
    "candidate": "PO+PKO+oleo",
    "n": 6,
-   "mean_gap_kt": -281.95033333333333,
-   "sd_gap_kt": 108.07350014442332,
-   "min_gap_kt": -446.103,
+   "mean_gap_kt": -283.3953333333333,
+   "sd_gap_kt": 110.73252020732964,
+   "min_gap_kt": -454.773,
    "max_gap_kt": -132.959
   }
  ],
@@ -271,7 +271,7 @@
   "primary_median_gap6_kt": -88.35,
   "primary_prediction_kt": 1409.65,
   "alt_median_gap3_prediction_kt": 1493.0,
-  "alt_persistence_kt": 1700.0,
+  "alt_persistence_kt": 1708.67,
   "alt_days_scaled_its_1_25_kt": 1502.4,
   "basis": "ITS Nov full level is derived from a percent change, not a published level"
  }
