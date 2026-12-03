@@ -1,0 +1,17 @@
+{
+ "target": "MPOB first print of November 2026 Malaysian palm oil exports (kt)",
+ "frozen_at_utc": "2026-12-03T21:24:15+00:00",
+ "input_table_sha256": "a7666788212b1d9491fbec59b364b0637353ffdf939b4c209463e019f756f8e2",
+ "primary": {
+  "name": "days_scaled_its_1_25",
+  "kt": 1502.4,
+  "why": "lowest mean absolute error in the pilot, but chosen after seeing the pilot, at n=6"
+ },
+ "others_scored_too": {
+  "gap6_adjusted_its_full": 1409.7,
+  "gap3_adjusted_its_full": 1493.0,
+  "persistence_oct_first_print": 1700.0
+ },
+ "caveat": "ITS Nov full level is derived from a percent change, not a published level",
+ "resolution": "score_nov.py with the MPOB figure published about 10 Dec 2026; cross-check it against the stated percent change and a second outlet first"
+}

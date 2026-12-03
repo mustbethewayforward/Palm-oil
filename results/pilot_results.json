@@ -1,0 +1,226 @@
+{
+ "decomposition": [
+  {
+   "month": "2026-05",
+   "P": 1264800.0,
+   "F": 1280000.0,
+   "Y": 1100000.0,
+   "Y_minus_P": -164800.0,
+   "extrap_F_minus_P": 15200.0,
+   "scope_Y_minus_F": -180000.0,
+   "its_1_25_direct": true
+  },
+  {
+   "month": "2026-06",
+   "P": 1358400.0,
+   "F": 1306700.0,
+   "Y": 1200000.0,
+   "Y_minus_P": -158400.0,
+   "extrap_F_minus_P": -51700.0,
+   "scope_Y_minus_F": -106700.0,
+   "its_1_25_direct": false
+  },
+  {
+   "month": "2026-07",
+   "P": 1627500.0,
+   "F": 1604500.0,
+   "Y": 1390000.0,
+   "Y_minus_P": -237500.0,
+   "extrap_F_minus_P": -23000.0,
+   "scope_Y_minus_F": -214500.0,
+   "its_1_25_direct": false
+  },
+  {
+   "month": "2026-08",
+   "P": 1302000.0,
+   "F": 1360000.0,
+   "Y": 1290000.0,
+   "Y_minus_P": -12000.0,
+   "extrap_F_minus_P": 58000.0,
+   "scope_Y_minus_F": -70000.0,
+   "its_1_25_direct": true
+  },
+  {
+   "month": "2026-09",
+   "P": 1065360.0,
+   "F": 1130000.0,
+   "Y": 1125000.0,
+   "Y_minus_P": 59640.0,
+   "extrap_F_minus_P": 64640.0,
+   "scope_Y_minus_F": -5000.0,
+   "its_1_25_direct": false
+  },
+  {
+   "month": "2026-10",
+   "P": 1616960.0,
+   "F": 1650000.0,
+   "Y": 1700000.0,
+   "Y_minus_P": 83040.0,
+   "extrap_F_minus_P": 33040.0,
+   "scope_Y_minus_F": 50000.0,
+   "its_1_25_direct": true
+  }
+ ],
+ "scorecard": [
+  {
+   "month": "2026-05",
+   "Y": 1100000.0,
+   "preds": {
+    "days_scaled": 1264800.0,
+    "persistence": null,
+    "gap_adjusted": null
+   },
+   "errs": {
+    "days_scaled": -164800.0,
+    "persistence": null,
+    "gap_adjusted": null
+   }
+  },
+  {
+   "month": "2026-06",
+   "Y": 1200000.0,
+   "preds": {
+    "days_scaled": 1358400.0,
+    "persistence": 1100000.0,
+    "gap_adjusted": null
+   },
+   "errs": {
+    "days_scaled": -158400.0,
+    "persistence": 100000.0,
+    "gap_adjusted": null
+   }
+  },
+  {
+   "month": "2026-07",
+   "Y": 1390000.0,
+   "preds": {
+    "days_scaled": 1627500.0,
+    "persistence": 1200000.0,
+    "gap_adjusted": 1484150.0
+   },
+   "errs": {
+    "days_scaled": -237500.0,
+    "persistence": 190000.0,
+    "gap_adjusted": -94150.0
+   }
+  },
+  {
+   "month": "2026-08",
+   "Y": 1290000.0,
+   "preds": {
+    "days_scaled": 1302000.0,
+    "persistence": 1390000.0,
+    "gap_adjusted": 1122000.0
+   },
+   "errs": {
+    "days_scaled": -12000.0,
+    "persistence": -100000.0,
+    "gap_adjusted": 168000.0
+   }
+  },
+  {
+   "month": "2026-09",
+   "Y": 1125000.0,
+   "preds": {
+    "days_scaled": 1065360.0,
+    "persistence": 1290000.0,
+    "gap_adjusted": 922010.0
+   },
+   "errs": {
+    "days_scaled": 59640.0,
+    "persistence": -165000.0,
+    "gap_adjusted": 202990.0
+   }
+  },
+  {
+   "month": "2026-10",
+   "Y": 1700000.0,
+   "preds": {
+    "days_scaled": 1616960.0,
+    "persistence": 1125000.0,
+    "gap_adjusted": 1510260.0
+   },
+   "errs": {
+    "days_scaled": 83040.0,
+    "persistence": 575000.0,
+    "gap_adjusted": 189740.0
+   }
+  }
+ ],
+ "scorecard_summary": {
+  "days_scaled": {
+   "n": 6,
+   "mae_kt": 119.23,
+   "bias_kt": -71.67
+  },
+  "persistence": {
+   "n": 5,
+   "mae_kt": 226.0,
+   "bias_kt": 120.0
+  },
+  "gap_adjusted": {
+   "n": 4,
+   "mae_kt": 163.72,
+   "bias_kt": 116.645
+  }
+ },
+ "fingerprint": [
+  {
+   "candidate": "PO+PKO+biodiesel",
+   "n": 5,
+   "mean_gap_kt": -31.5098,
+   "sd_gap_kt": 92.1894164137077,
+   "min_gap_kt": -128.801,
+   "max_gap_kt": 103.494
+  },
+  {
+   "candidate": "PO+biodiesel",
+   "n": 5,
+   "mean_gap_kt": 53.812400000000004,
+   "sd_gap_kt": 93.1243269521987,
+   "min_gap_kt": -55.406,
+   "max_gap_kt": 185.755
+  },
+  {
+   "candidate": "PO+PKO",
+   "n": 5,
+   "mean_gap_kt": -16.0822,
+   "sd_gap_kt": 98.23277793435346,
+   "min_gap_kt": -123.395,
+   "max_gap_kt": 132.239
+  },
+  {
+   "candidate": "PO",
+   "n": 5,
+   "mean_gap_kt": 69.24,
+   "sd_gap_kt": 101.05598943160173,
+   "min_gap_kt": -50.0,
+   "max_gap_kt": 214.5
+  },
+  {
+   "candidate": "PO+PKO+oleo+biodiesel",
+   "n": 5,
+   "mean_gap_kt": -288.55559999999997,
+   "sd_gap_kt": 112.43238843989752,
+   "min_gap_kt": -451.509,
+   "max_gap_kt": -161.704
+  },
+  {
+   "candidate": "PO+PKO+oleo",
+   "n": 5,
+   "mean_gap_kt": -273.128,
+   "sd_gap_kt": 118.38961124608865,
+   "min_gap_kt": -446.103,
+   "max_gap_kt": -132.959
+  }
+ ],
+ "live_nov_2026": {
+  "ITS_full_Nov_derived_kt": 1498.0,
+  "primary_median_gap6_kt": -88.35,
+  "primary_prediction_kt": 1409.65,
+  "alt_median_gap3_prediction_kt": 1493.0,
+  "alt_persistence_kt": 1700.0,
+  "alt_days_scaled_its_1_25_kt": 1502.4,
+  "basis": "ITS Nov full level is derived from a percent change, not a published level"
+ }
+}
