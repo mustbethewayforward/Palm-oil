@@ -1,6 +1,16 @@
 {
  "decomposition": [
   {
+   "month": "2024-09",
+   "P": 1321200.0,
+   "F": 1350000.0,
+   "Y": 1540000.0,
+   "Y_minus_P": 218800.0,
+   "extrap_F_minus_P": 28800.0,
+   "scope_Y_minus_F": 190000.0,
+   "its_1_25_direct": false
+  },
+  {
    "month": "2026-05",
    "P": 1264800.0,
    "F": 1280000.0,
@@ -62,6 +72,48 @@
   }
  ],
  "scorecard": [
+  {
+   "month": "2023-09",
+   "Y": 1194000.0,
+   "preds": {
+    "days_scaled": 1373670.0,
+    "persistence": null,
+    "gap_adjusted": null
+   },
+   "errs": {
+    "days_scaled": -179670.0,
+    "persistence": null,
+    "gap_adjusted": null
+   }
+  },
+  {
+   "month": "2024-03",
+   "Y": 1320000.0,
+   "preds": {
+    "days_scaled": null,
+    "persistence": null,
+    "gap_adjusted": null
+   },
+   "errs": {
+    "days_scaled": null,
+    "persistence": null,
+    "gap_adjusted": null
+   }
+  },
+  {
+   "month": "2024-09",
+   "Y": 1540000.0,
+   "preds": {
+    "days_scaled": 1321200.0,
+    "persistence": null,
+    "gap_adjusted": null
+   },
+   "errs": {
+    "days_scaled": 218800.0,
+    "persistence": null,
+    "gap_adjusted": null
+   }
+  },
   {
    "month": "2026-05",
    "Y": 1100000.0,
@@ -149,9 +201,9 @@
  ],
  "scorecard_summary": {
   "days_scaled": {
-   "n": 6,
-   "mae_kt": 119.23,
-   "bias_kt": -71.67
+   "n": 8,
+   "mae_kt": 139.23125,
+   "bias_kt": -48.86125
   },
   "persistence": {
    "n": 5,
@@ -167,49 +219,49 @@
  "fingerprint": [
   {
    "candidate": "PO+PKO+biodiesel",
-   "n": 5,
-   "mean_gap_kt": -31.5098,
-   "sd_gap_kt": 92.1894164137077,
+   "n": 6,
+   "mean_gap_kt": -40.4375,
+   "sd_gap_kt": 85.30729020839895,
    "min_gap_kt": -128.801,
    "max_gap_kt": 103.494
   },
   {
    "candidate": "PO+biodiesel",
-   "n": 5,
-   "mean_gap_kt": 53.812400000000004,
-   "sd_gap_kt": 93.1243269521987,
+   "n": 6,
+   "mean_gap_kt": 44.395833333333336,
+   "sd_gap_kt": 86.42767255322029,
    "min_gap_kt": -55.406,
    "max_gap_kt": 185.755
   },
   {
    "candidate": "PO+PKO",
-   "n": 5,
-   "mean_gap_kt": -16.0822,
-   "sd_gap_kt": 98.23277793435346,
+   "n": 6,
+   "mean_gap_kt": -24.94366666666667,
+   "sd_gap_kt": 90.5035716282328,
    "min_gap_kt": -123.395,
    "max_gap_kt": 132.239
   },
   {
    "candidate": "PO",
-   "n": 5,
-   "mean_gap_kt": 69.24,
-   "sd_gap_kt": 101.05598943160173,
+   "n": 6,
+   "mean_gap_kt": 59.88966666666666,
+   "sd_gap_kt": 93.24388881136751,
    "min_gap_kt": -50.0,
    "max_gap_kt": 214.5
   },
   {
    "candidate": "PO+PKO+oleo+biodiesel",
-   "n": 5,
-   "mean_gap_kt": -288.55559999999997,
-   "sd_gap_kt": 112.43238843989752,
+   "n": 6,
+   "mean_gap_kt": -297.44416666666666,
+   "sd_gap_kt": 102.89253267641276,
    "min_gap_kt": -451.509,
    "max_gap_kt": -161.704
   },
   {
    "candidate": "PO+PKO+oleo",
-   "n": 5,
-   "mean_gap_kt": -273.128,
-   "sd_gap_kt": 118.38961124608865,
+   "n": 6,
+   "mean_gap_kt": -281.95033333333333,
+   "sd_gap_kt": 108.07350014442332,
    "min_gap_kt": -446.103,
    "max_gap_kt": -132.959
   }

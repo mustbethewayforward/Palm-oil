@@ -23,13 +23,13 @@ Sign convention everywhere: MPOB minus ITS.
 
 **The project fails its own gate and shows no usable signal.** It is a decent example of why, not a result.
 
-- **Rows:** 6 of the 12 planned rows have data (May to Oct 2026). Only 3 of those have a published ITS 1-25 level, the other 3 are worked out from percent changes. The 6 historical rows (March and September of 2022 to 2024) were not collected. The gate wanted 9 of 12. Fail.
-- **Where the error is:** extrapolation costs about 41 kt on average (kt = thousand tonnes). The scope and revision gap costs about 104 kt, and flips sign (-215 kt in July, +50 kt in October). The gap is 2.5 times bigger. Same story using only the 3 rows with published tallies (35 kt vs 100 kt).
-- **What the gap is made of:** inconclusive. Adding oleochemicals to MPOB's total makes the match clearly worse (about 280 kt off). The other four category mixes all leave a spread of 92 to 101 kt, which can't be told apart at 5 months.
-- **Forecasts (descriptive only, n is tiny):** simple days scaling 119 kt average miss, last month's print 226 kt, scaling plus a typical-gap correction 164 kt. The correction lost because the gap changed regime. Four to six rows can't rank anything.
-- **Effort:** Real minutes per row were not measured, so the effort part of the gate is unjudged. What I can say: each row needs about three articles, outlets disagree on rounding, and one probe for a historical row found 1 of the 3 needed numbers. The 6 historical rows would be roughly 18 searches plus checking.
+- **Rows:** 9 of the 12 planned rows have some data: the 6 recent months plus March 2024, September 2024 and September 2023. Only 7 have all three core numbers (ITS 1-25, ITS full month, MPOB print), and that counts worked-out values. Counting only published ones it is 3. September and March 2022 were not attempted. The gate wanted 9 complete. Fail.
+- **Where the error is:** extrapolation costs about 39 kt on average (kt = thousand tonnes). The scope and revision gap costs about 117 kt, three times bigger. Same story using only the 3 rows with published tallies (35 kt vs 100 kt). The gap also flips sign: -215 kt in July 2026, +190 kt in September 2024, -13 kt in March 2024. A 400 kt swing between months.
+- **What the gap is made of:** inconclusive. Adding oleochemicals to MPOB's total makes the match clearly worse (about 280 to 300 kt off). The other four category mixes all leave a spread of 85 to 93 kt, which can't be told apart at 6 months.
+- **Forecasts (descriptive only, n is tiny):** simple days scaling 139 kt average miss (8 rows), last month's print 226 kt (5 rows), scaling plus a typical-gap correction 164 kt (4 rows). The correction lost because the gap changed regime. Four to eight rows can't rank anything.
+- **Effort (measured as tool calls, not minutes):** the 3 historical rows took 9 search calls plus 1 failed fetch of the MPOB statistics site, about 3 per row. None came back with all published numbers. Two follow-up searches aimed at the missing fields (ITS September 2023 full month, ITS March 2024 1-25 level) found neither. Each search returns 15 to 20 results to read. Real minutes per row were not measured, so the effort part of the gate is unjudged.
 
-I'd treat the sizes as rough orientation. The one thing that held up in both cuts: the scope gap is bigger than the extrapolation error.
+I'd treat the sizes as rough orientation. The one thing that held up in every cut: the scope gap is bigger than the extrapolation error, and it is not a stable offset.
 
 ## Results
 
@@ -37,6 +37,7 @@ kt, MPOB minus ITS. P = ITS 1-25 scaled to the month, F = ITS full month, Y = MP
 
 | Month | P | F | Y | Y-P | F-P (extrapolation) | Y-F (scope and revisions) | ITS 1-25 input |
 |---|---|---|---|---|---|---|---|
+| 2024-09 | 1321.2 | 1350.0 | 1540.0 | +218.8 | +28.8 | +190.0 | derived |
 | 2026-05 | 1264.8 | 1280.0 | 1100.0 | -164.8 | +15.2 | -180.0 | published |
 | 2026-06 | 1358.4 | 1306.7 | 1200.0 | -158.4 | -51.7 | -106.7 | derived |
 | 2026-07 | 1627.5 | 1604.5 | 1390.0 | -237.5 | -23.0 | -214.5 | derived |
@@ -44,7 +45,13 @@ kt, MPOB minus ITS. P = ITS 1-25 scaled to the month, F = ITS full month, Y = MP
 | 2026-09 | 1065.4 | 1130.0 | 1125.0 | +59.6 | +64.6 | -5.0 | derived |
 | 2026-10 | 1617.0 | 1650.0 | 1700.0 | +83.0 | +33.0 | +50.0 | published |
 
-The gap isn't a fixed offset: big and negative May to August, about zero in September, positive in October. A model that learns the "typical gap" gets caught out when it changes.
+The gap isn't a fixed offset: big and negative May to August 2026, about zero in September, positive in October, and +190 in September 2024. A model that learns the "typical gap" gets caught out when it changes.
+
+Three more rows are in the data file but not in this table because they lack a number:
+
+- **2023-09:** no ITS full month found. Projection 1373.7 vs MPOB 1194.0 (MPOB 1,194 kt is worked out from "down 2.11%, 25,735 t"). Miss: -179.7 kt.
+- **2024-03:** no ITS 1-25 level found. ITS full month 1333.1 vs MPOB 1320.0, gap -13.1 kt.
+- **Sep 2024 caveat:** the ITS full month (1.35 Mt) is the figure quoted in the October report, so it may be revised.
 
 ## Live test: November 2026
 
@@ -73,7 +80,7 @@ python3 live/score_nov.py 1.43             # after MPOB publishes
 
 What's where:
 
-- `data/pilot_rows.csv`: one row per month. Every cell says whether it was published, rounded, worked out from a percent, or cited later.
+- `data/pilot_rows.csv`: one row per month (9 rows now, 3 of them historical). Every cell says whether it was published, rounded, worked out from a percent, or cited later.
 - `palm/baselines.py`: the three predictors (each uses earlier rows only).
 - `palm/evaluate.py`: error split, scorecard, scope test.
 - `palm/checks.py`: sanity checks for the traps below.
@@ -104,7 +111,9 @@ The long version of each (alternatives, trade-offs, what would reverse it) is in
 - **A typo can sit next to a correct percentage.** The Star printed September exports as 1.22 Mt, but its own "down 12.13% from 1.29" implies about 1.13, and MPOC said 1.12. I used 1.125. A test pins this.
 - **Both sources revise.** MPOB: May 1.10 to 1.13. ITS: July first print 1,604,500, later implied about 1.597 Mt. So "the ITS full month" moves too, and some F values (June especially) may be revised, not first prints.
 - **Some levels only exist as percent changes.** Those are marked derived.
-- **Surveyor not always named.** A 1.16 Mt figure for Sept 1-25 2024 doesn't say whose it is. ITS's own October report implies ITS was about 1.10 Mt. Mixing them would add a fake 60 kt error.
+- **Surveyor and date not always given.** A 1.16 Mt figure for Sept 1-25 on UkrAgroConsult says neither whose it is nor which year. ITS's own numbers give about 1.10 Mt (2024) and 1.14 Mt (2023). Mixing them would add a fake 20 to 60 kt error.
+- **Searching a year can return another year.** The Fastmarkets ITS "March 1-15, 381,790 t" article that comes up for March 2024 is dated 20-03-2025 on Palm News. I left it out.
+- **Truncated rounding.** Business Recorder printed ITS September 2023 1-25 as "1.1 million tons" after a 17.5% rise from 974,235 t. The product is about 1.145 Mt, so the headline lost 45 kt.
 
 ## Limits
 
@@ -115,7 +124,8 @@ The long version of each (alternatives, trade-offs, what would reverse it) is in
 
 ## Not done
 
-- The 6 historical rows.
+- March and September 2022 (not attempted), and the fields listed below for the other historical rows.
+- ITS full month for September 2023, ITS 1-25 level for March 2024, oleochemicals and biodiesel for September 2024, biodiesel for September 2023.
 - ITS 1-25 levels for June, July and September 2026 (derived instead), and the June 2026 ITS first print.
 - Exact-tonne MPOB tables.
 - Oleochemicals and biodiesel for May 2026, so the scope test has 5 months, not 6.
@@ -126,7 +136,7 @@ If with 12 rows and exact MPOB tonnes the gap is still bigger than the extrapola
 
 Next steps, in order:
 
-1. Add the 6 historical rows, plus March and September of 2025 and 2026 to fix the month-rule flaw.
+1. Finish the historical rows (March and September 2022, and the missing fields above), plus March and September of 2025 and 2026 to fix the month-rule flaw.
 2. Repeat the scope test with AmSpec, SGS and ITS product tables.
 3. Timing test: does cargo ITS counts late in a month show up in MPOB the next month?
 4. Add the Malaysian customs-based export tables as a third source.

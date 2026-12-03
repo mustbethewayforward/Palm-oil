@@ -35,7 +35,7 @@ class TestPipeline(unittest.TestCase):
         self.rows = load_rows(CSV)
 
     def test_days_scaling_may(self):
-        may = self.rows[0]
+        may = [r for r in self.rows if r["month"] == "2026-05"][0]
         self.assertAlmostEqual(days_scaled_projection(may), 1264800.0)
 
     def test_identity_holds(self):
@@ -44,15 +44,23 @@ class TestPipeline(unittest.TestCase):
 
     def test_no_lookahead_in_gap_median(self):
         # Median gap computed before row 3 must not use rows 3 onward.
-        g_before = median_gap(self.rows, 6, upto=3)
+        g_before = median_gap(self.rows, 6, upto=5)
         changed = [dict(r) for r in self.rows]
-        for r in changed[3:]:
+        for r in changed[5:]:
             r["mpob_po_t"] = 9e9
-        self.assertEqual(g_before, median_gap(changed, 6, upto=3))
+        self.assertEqual(g_before, median_gap(changed, 6, upto=5))
+
+    def test_persistence_needs_consecutive_months(self):
+        from palm.baselines import persistence
+        # row 3 is 2026-05 and row 2 is 2024-09: not consecutive, so no persistence forecast
+        self.assertIsNone(persistence(self.rows, 3))
+        # Jun 2026 follows May 2026
+        self.assertEqual(persistence(self.rows, 4), 1100000.0)
 
     def test_fingerprint_uses_complete_months_only(self):
         fp = fingerprint(self.rows)
-        self.assertTrue(all(f["n"] == 5 for f in fp))  # Jun to Oct 2026 only; May lacks categories
+        # Mar 2024 plus Jun to Oct 2026 have every category; May 2026 and the other historical rows lack some
+        self.assertTrue(all(f["n"] == 6 for f in fp))
 
     def test_nov_has_no_mpob_value(self):
         self.assertIsNone(self.rows[-1]["mpob_po_t"])
