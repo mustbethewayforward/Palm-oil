@@ -120,6 +120,7 @@ The long version of each (alternatives, trade-offs, what would reverse it) is in
 - 6 rows, 3 with worked-out inputs, one 6-month window in 2026, no seasonal coverage. Nothing here is a statistical result.
 - Most MPOB figures are still rounded to 10 kt (about 5 kt either way), which matters for small gaps like September. Only October 2026 is exact so far (1,708,670 t, from MPOB's free release page). MPOB's September 2026 figure was later revised to 1,097,074 t, about 28 kt below the first-print estimate used here.
 - Some ITS full-month values may be revised, which would shrink the gap in those rows.
+- MPOB's annual overview lists two more export buckets, "palm-based finished products" and "other palm products" (about 0.56 and 2.22 Mt in 2022), that are not in the monthly release table. If ITS counts some of that, it could explain part of the gap. The monthly figures aren't in the free data, so this can't be tested here.
 - I didn't test whether futures trade on any of this. A big error that everyone can see is not an opportunity.
 
 ## Not done
@@ -127,6 +128,7 @@ The long version of each (alternatives, trade-offs, what would reverse it) is in
 - March and September 2022 (not attempted), and the fields listed below for the other historical rows.
 - ITS full month for September 2023, ITS 1-25 level for March 2024, oleochemicals and biodiesel for September 2024, biodiesel for September 2023.
 - ITS 1-25 levels for June, July and September 2026 (derived instead), and the June 2026 ITS first print.
+- Further rows beyond what is in the file: they need paid MPOB data or a terminal, and no route is being pursued.
 - Exact-tonne MPOB values for every month except October 2026. MPOB's data service is paid. Only the latest monthly release page is free and linked; I did not try to guess other report addresses.
 - Oleochemicals and biodiesel for May 2026, so the scope test has 5 months, not 6.
 
@@ -136,7 +138,7 @@ If with 12 rows and exact MPOB tonnes the gap is still bigger than the extrapola
 
 Next steps, in order:
 
-1. Finish the historical rows (March and September 2022, and the missing fields above), plus March and September of 2025 and 2026 to fix the month-rule flaw.
+1. Finish the historical rows (March and September 2022, and the missing fields above), plus March and September of 2025 and 2026 to fix the month-rule flaw. This needs paid MPOB data or a terminal. KCL's Bloomberg and Eikon terminals appear to be Business School only, and the plan is not to chase access, so this stays open.
 2. Repeat the scope test with AmSpec, SGS and ITS product tables.
 3. Timing test: does cargo ITS counts late in a month show up in MPOB the next month?
 4. Add the Malaysian customs-based export tables as a third source.
